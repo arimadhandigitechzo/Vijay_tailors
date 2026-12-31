@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0B0B0D;
+    --bg-charcoal: #141418;
+    --bg-cream: #FAF6EE;
+    --bg-beige: #EDE3D2;
+    --gold: #D4AF37;
+    --gold-light: #E8CC6E;
+    --gold-dark: #A68523;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0B0B0D;
+    color: #FAF6EE;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Custom gold stitch dashed border & animations */
+@keyframes stitch-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes needle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+}
+
+@keyframes shimmer-gold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-stitch-line {
+  stroke-dasharray: 8 6;
+  animation: stitch-dash 3s linear infinite;
+}
+
+.animate-needle {
+  animation: needle-float 3.2s ease-in-out infinite;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(120deg, #D4AF37 0%, #F4E29C 45%, #D4AF37 70%, #A68523 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-gold 6s linear infinite;
+}
+
+.gold-border-stitch {
+  background-image: linear-gradient(90deg, rgba(212, 175, 55, 0.45) 50%, transparent 50%);
+  background-size: 14px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A32;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
